@@ -1,0 +1,36 @@
+#Bully.java
+import java.util.Scanner;
+
+public class Bully {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n, crash, coordinator;
+
+        System.out.print("Enter number of processes: ");
+        n = sc.nextInt();
+
+        // HIGHEST PROCESS IS COORDINATOR
+        coordinator = n;
+
+        System.out.println("Current Coordinator is P" + coordinator);
+
+        // CRASH PROCESS
+        System.out.print("Enter process to crash: ");
+        crash = sc.nextInt();
+
+        System.out.println("Process P" + crash + " crashed");
+
+        // IF COORDINATOR CRASHES
+        if(crash == coordinator) {
+
+            coordinator = coordinator - 1;
+
+            System.out.println(
+                "New Coordinator is P" + coordinator
+            );
+        }
+    }
+}
